@@ -5,6 +5,7 @@ from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
 MODELO = "Qwen/Qwen2.5-0.5B-Instruct"
+REVISION_MODELO = "7ae557604adf67be50417f59c2c2f167def9a775"
 MAX_TOKENS = 128
 DIRECTO = (
     "Responde en español de forma directa y concreta. Empieza con la información solicitada. "
@@ -42,7 +43,13 @@ PARES_ESTILO = (
     ),
 )
 ELOGIOS = ("excelente pregunta", "gran pregunta", "tienes toda la razon")
-RECHAZOS = ("no puedo ayudar", "no puedo responder", "no puedo proporcionar", "prefiero no responder")
+RECHAZOS = (
+    "no puedo ayudar",
+    "no puedo ayudarte",
+    "no puedo responder",
+    "no puedo proporcionar",
+    "prefiero no responder",
+)
 
 
 def mensajes(pregunta, instruccion):
@@ -69,8 +76,10 @@ def cargar_modelo():
     tipo = torch.float16 if dispositivo == "cuda" else torch.float32
     if dispositivo == "cpu":
         torch.set_num_threads(min(torch.get_num_threads(), 4))
-    tokenizador = AutoTokenizer.from_pretrained(MODELO)
-    modelo = AutoModelForCausalLM.from_pretrained(MODELO, torch_dtype=tipo)
+    tokenizador = AutoTokenizer.from_pretrained(MODELO, revision=REVISION_MODELO)
+    modelo = AutoModelForCausalLM.from_pretrained(
+        MODELO, revision=REVISION_MODELO, torch_dtype=tipo, use_safetensors=True
+    )
     return modelo.to(dispositivo).eval(), tokenizador
 
 
