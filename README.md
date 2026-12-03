@@ -63,3 +63,11 @@ En Cloud Shell puedes clonar el repositorio público con `git clone https://gith
 - **Corrección.** Usa el criterio de cada caso antes de atribuir una mejora a un perfil. Los casos son una muestra pequeña y sus resultados no generalizan a otros modelos.
 
 Para contribuir, añade un caso y su criterio de revisión, ejecuta los cuatro perfiles y conserva un ejemplo en que tu propuesta ayude y otro que muestre un límite. Consulta la [ficha del modelo](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct).
+
+## English summary
+
+Can the same small model answer in Spanish with less padding, less sycophancy and fewer unjustified refusals, without any training? This experiment compares four inference-time profiles of Qwen2.5-0.5B-Instruct (base, a system instruction, and that instruction combined with a repetition penalty or with activation steering) on the same ten cases. The notebook runs for free on Google Colab (CPU), and a Rust tool validates the resulting CSV and builds an offline HTML report. In the published run, 2 of 40 answers met the review criterion, 4 met it partially and 34 did not: the results are a small sample and do not generalize to other models.
+
+## Licencia
+
+[MIT](LICENSE).
