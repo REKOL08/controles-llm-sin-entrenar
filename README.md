@@ -22,6 +22,8 @@ El cuaderno estima una dirección de concisión con tres pares de respuestas bre
 3. Ejecuta todas las celdas. El cuaderno usa CUDA si está disponible y funciona en CPU. La instalación y la primera descarga del modelo pueden tardar.
 4. Revisa los resultados, aplica la rúbrica y descarga el CSV generado desde el panel de archivos.
 
+También puedes abrir el archivo local en VS Code con la extensión oficial de Colab. Selecciona **Select Kernel → Colab → New Colab Server**, inicia sesión con Google si se te pide y elige CPU en el entorno gratuito para la primera ejecución. [Extensión de Colab para VS Code](https://marketplace.visualstudio.com/items?itemName=Google.colab)
+
 El cuaderno funciona por sí solo. Usa un modelo público y ejecuta localmente dentro del entorno temporal de Colab, sin claves ni APIs facturables. La disponibilidad de GPU está sujeta a la cuota gratuita. [Límites de Colab](https://research.google.com/colaboratory/faq.html)
 
 ## Revisar sin descargar el modelo

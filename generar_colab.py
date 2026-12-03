@@ -1,6 +1,7 @@
 import argparse
 import json
 from pathlib import Path
+from pprint import pformat
 
 RAIZ = Path(__file__).resolve().parent
 DESTINO = RAIZ / "controles_llm.ipynb"
@@ -15,7 +16,7 @@ def celda(tipo, identificador, fuente):
 
 def construir():
     codigo = (RAIZ / "inferencia.py").read_text(encoding="utf-8")
-    casos = (RAIZ / "casos.json").read_text(encoding="utf-8").strip()
+    casos = json.loads((RAIZ / "casos.json").read_text(encoding="utf-8"))
     celdas = [
         celda("markdown", "inicio", """# Controles de inferencia para LLM
 
@@ -23,7 +24,7 @@ Compara Qwen base, un perfil directo, una penalización de repetición y una int
 """),
         celda("code", "dependencias", "%pip -q install 'transformers==4.51.3'\n"),
         celda("code", "implementacion", codigo),
-        celda("code", "casos", "import json\n\nCASOS = json.loads(" + repr(casos) + ")\n"),
+        celda("code", "casos", "CASOS = " + pformat(casos, width=95, sort_dicts=False) + "\n"),
         celda("code", "ejecucion", """modelo, tokenizador = cargar_modelo()
 print(f"Dispositivo: {modelo.device}")
 print(f"Modelo: {MODELO} @ {REVISION_MODELO}")
