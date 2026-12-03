@@ -2,6 +2,8 @@
 
 **¿Puede el mismo modelo responder en español con menos rodeos, menos adulación y menos rechazos injustificados?** Este experimento compara cuatro perfiles de Qwen2.5-0.5B-Instruct con los mismos casos, sin entrenamiento ni cambios en los pesos.
 
+La [primera ejecución real en Colab](benchmarks/colab-2026-12-03-cpu/README.md) incluye las 40 respuestas, el CSV original y el informe generado por Rust.
+
 | Perfil | Instrucciones | Decodificación |
 |---|---|---|
 | Base | Plantilla original del modelo | Voraz |
