@@ -4,6 +4,7 @@
 
 [![Abrir en Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/REKOL08/controles-llm-sin-entrenar/blob/main/controles_llm.ipynb)
 
+- **[CSV de la segunda ejecución en Colab](benchmarks/colab-2026-12-03-cpu/comparacion-reejecucion.csv)** · **[Revisión de las 40 respuestas](benchmarks/colab-2026-12-03-cpu/revision-reejecucion.md)**. La repetición en CPU produjo el mismo CSV. De las 40 respuestas, 2 cumplieron el criterio, 4 lo cumplieron parcialmente y 34 no lo cumplieron.
 - **[Informe de Rust](benchmarks/colab-2026-12-03-cpu/informe.html)**. Descarga el HTML y ábrelo en tu navegador para comparar los cuatro perfiles y desplegar las 40 respuestas.
 - **[CSV original](benchmarks/colab-2026-12-03-cpu/comparacion.csv)** y **[resultados de la ejecución](benchmarks/colab-2026-12-03-cpu/README.md)**. Incluyen la configuración del experimento y las métricas por perfil.
 
