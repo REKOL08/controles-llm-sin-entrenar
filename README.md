@@ -26,6 +26,18 @@ También puedes abrir el archivo local en VS Code con la extensión oficial de C
 
 El cuaderno funciona por sí solo. Usa un modelo público y ejecuta localmente dentro del entorno temporal de Colab, sin claves ni APIs facturables. La disponibilidad de GPU está sujeta a la cuota gratuita. [Límites de Colab](https://research.google.com/colaboratory/faq.html)
 
+## Validar y visualizar el CSV con Rust
+
+El validador lee el CSV de Colab y comprueba que cada caso incluya exactamente los cuatro perfiles, con preguntas y criterios consistentes. Limita el tamaño de la entrada, escapa los textos antes de incorporarlos al HTML y genera un informe sin JavaScript ni dependencias de red. El informe compara tokens, respuestas que alcanzan el límite e indicios de adulación y rechazo.
+
+```powershell
+cargo test --manifest-path rust/Cargo.toml --locked
+cargo run --manifest-path rust/Cargo.toml --locked -- --demo informe-demo.html
+cargo run --manifest-path rust/Cargo.toml --locked -- resultados/comparacion.csv informe-colab.html
+```
+
+El primer informe utiliza datos inventados y muestra cómo se presenta la comparación. Para el informe real, guarda el CSV descargado de Colab en `resultados/comparacion.csv`. Abre el HTML en tu navegador y despliega cada caso para comparar las respuestas. Usa un nombre nuevo al regenerarlo para conservar los informes anteriores.
+
 ## Revisar sin descargar el modelo
 
 Ejecuta desde el repositorio en VS Code o en [Google Cloud Shell](https://shell.cloud.google.com/):

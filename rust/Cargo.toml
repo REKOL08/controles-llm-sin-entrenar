@@ -1,0 +1,12 @@
+[package]
+name = "informe-llm"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+csv = "1.4"
+serde = { version = "1.0", features = ["derive"] }
+
+[lints.rust]
+unsafe_code = "forbid"
