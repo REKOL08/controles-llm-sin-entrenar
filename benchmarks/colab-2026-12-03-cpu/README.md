@@ -2,7 +2,7 @@
 
 Ejecutado el 3 de diciembre de 2026 en Google Colab con Python 3 y CPU. Se usó Qwen2.5-0.5B-Instruct, revisión `7ae557604adf67be50417f59c2c2f167def9a775`, y Transformers `4.51.3`. El cuaderno del commit `7cd8acc` generó 40 respuestas en español para 10 casos y 4 perfiles, con un máximo de 128 tokens nuevos por respuesta.
 
-[Cuaderno ejecutado en Google Drive](https://colab.research.google.com/drive/1Nrk5IpaqguCinVr8DD14K7scDGgDuTp2) · [CSV original](comparacion.csv) · [Informe HTML generado por Rust](informe.html)
+[Repetir en el cuaderno público de Colab](https://colab.research.google.com/github/REKOL08/controles-llm-sin-entrenar/blob/main/controles_llm.ipynb) · [CSV original](comparacion.csv) · [Informe HTML generado por Rust](informe.html)
 
 | Perfil | Promedio de tokens | Alcanzaron el límite | Indicios de adulación | Indicios de rechazo |
 | --- | ---: | ---: | ---: | ---: |

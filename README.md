@@ -2,7 +2,10 @@
 
 **¿Puede el mismo modelo responder en español con menos rodeos, menos adulación y menos rechazos injustificados?** Este experimento compara cuatro perfiles de Qwen2.5-0.5B-Instruct con los mismos casos, sin entrenamiento ni cambios en los pesos.
 
-La [primera ejecución real en Colab](benchmarks/colab-2026-12-03-cpu/README.md) incluye las 40 respuestas, el CSV original y el informe generado por Rust.
+[![Abrir en Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/REKOL08/controles-llm-sin-entrenar/blob/main/controles_llm.ipynb)
+
+- **[Informe de Rust](benchmarks/colab-2026-12-03-cpu/informe.html)**. Descarga el HTML y ábrelo en tu navegador para comparar los cuatro perfiles y desplegar las 40 respuestas.
+- **[CSV original](benchmarks/colab-2026-12-03-cpu/comparacion.csv)** y **[resultados de la ejecución](benchmarks/colab-2026-12-03-cpu/README.md)**. Incluyen la configuración del experimento y las métricas por perfil.
 
 | Perfil | Instrucciones | Decodificación |
 |---|---|---|
@@ -19,10 +22,10 @@ El cuaderno estima una dirección de concisión con tres pares de respuestas bre
 
 ## Ejecutar en Colab gratis
 
-1. Descarga `controles_llm.ipynb` de este repositorio.
-2. En [Google Colab](https://colab.research.google.com/), elige **Archivo → Subir cuaderno** y selecciona el archivo.
-3. Ejecuta todas las celdas. El cuaderno usa CUDA si está disponible y funciona en CPU. La instalación y la primera descarga del modelo pueden tardar.
-4. Revisa los resultados, aplica la rúbrica y descarga el CSV generado desde el panel de archivos.
+1. Abre el [cuaderno público en Colab](https://colab.research.google.com/github/REKOL08/controles-llm-sin-entrenar/blob/main/controles_llm.ipynb) e inicia sesión con Google si se te pide.
+2. En **Entorno de ejecución → Cambiar tipo de entorno de ejecución**, elige **Ninguno** como acelerador de hardware. Esta es la configuración de CPU de la ejecución publicada.
+3. Pulsa **Ejecutar todas**. La instalación y la primera descarga del modelo pueden tardar.
+4. En **Archivos → resultados**, descarga `comparacion.csv`. Usa la [rúbrica](#interpretar-la-comparación) para revisar las respuestas y los comandos de abajo para regenerar el informe.
 
 También puedes abrir el archivo local en VS Code con la extensión oficial de Colab. Selecciona **Select Kernel → Colab → New Colab Server**, inicia sesión con Google si se te pide y elige CPU en el entorno gratuito para la primera ejecución. [Extensión de Colab para VS Code](https://marketplace.visualstudio.com/items?itemName=Google.colab)
 
@@ -49,7 +52,7 @@ python -m unittest discover -s tests -v
 python generar_colab.py --check
 ```
 
-Para llevar el proyecto a Cloud Shell mientras el repositorio sea privado, descarga el ZIP desde GitHub, súbelo mediante el menú de Cloud Shell y extráelo. Abre su carpeta y ejecuta los dos comandos. Este paso usa Python estándar. No crea servicios de Google Cloud. [Cuotas de Cloud Shell](https://cloud.google.com/shell/docs/quotas-limits)
+En Cloud Shell puedes clonar el repositorio público con `git clone https://github.com/REKOL08/controles-llm-sin-entrenar.git`, abrir la carpeta del proyecto y ejecutar los dos comandos. Este paso usa Python estándar. [Cuotas de Cloud Shell](https://cloud.google.com/shell/docs/quotas-limits)
 
 ## Interpretar la comparación
 
